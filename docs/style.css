@@ -1,0 +1,126 @@
+:root {
+  --ink: #1b1b1f;
+  --muted: #6b6b73;
+  --line: #e3e3e8;
+  --bg: #fbfbfd;
+  --accent: #14614a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+main { width: 100%; max-width: 34rem; }
+
+h1 {
+  font-size: 1.7rem;
+  margin: 0 0 .4rem;
+  font-weight: 700;
+}
+
+.lede {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+label {
+  display: block;
+  font-size: .9rem;
+  color: var(--muted);
+  margin-bottom: .4rem;
+}
+
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  font-size: 1.6rem;
+  padding: .7rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  direction: ltr;
+}
+
+input[type="text"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.result {
+  margin: 1.5rem 0 1rem;
+  padding: 1.1rem 1.2rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 5rem;
+}
+
+.words {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+.error {
+  margin: .5rem 0 0;
+  color: #a3311f;
+  font-size: .9rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: .45rem .9rem;
+}
+
+button:hover { border-color: var(--accent); color: var(--accent); }
+
+.copied { color: var(--accent); font-size: .9rem; }
+
+.examples { margin-top: 2rem; }
+
+.examples p { margin: 0 0 .5rem; color: var(--muted); font-size: .9rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.chips button { direction: ltr; font-variant-numeric: tabular-nums; }
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+footer p { margin: .2rem 0; }
+
+a { color: var(--accent); }
