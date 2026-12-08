@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المبلغ بالحروف</title>
+<meta name="description" content="تحويل المبلغ الرقمي إلى كلمات عربية لشيكات وفواتير الجنيه المصري، في المتصفح بدون تحميل.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>المبلغ بالحروف</h1>
+    <p class="lede">اكتب المبلغ بالأرقام، واحصل على الجملة التي يقبلها الموظف في البنك.</p>
+  </header>
+
+  <form id="form" autocomplete="off">
+    <label for="amount">المبلغ بالجنيه</label>
+    <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="1250.50" spellcheck="false" autofocus>
+  </form>
+
+  <section id="result" class="result" aria-live="polite">
+    <p id="words" class="words">فقط …</p>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <div class="actions">
+    <button id="copy" type="button">نسخ</button>
+    <span id="copied" class="copied" hidden>تم النسخ</span>
+  </div>
+
+  <section class="examples">
+    <p>جرّب:</p>
+    <div class="chips">
+      <button type="button" data-value="1250.50">1,250.50</button>
+      <button type="button" data-value="0.01">0.01</button>
+      <button type="button" data-value="11000">11,000</button>
+      <button type="button" data-value="1000000">1,000,000</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>يعمل داخل المتصفح فقط، والمبلغ لا يُرسل إلى أي مكان.</p>
+    <p><a href="https://github.com/hamza44ahmed55/01-amount-in-words">الشيفرة على GitHub</a> · المشروع 1 من 100</p>
+  </footer>
+</main>
+<script src="amount_in_words.js"></script>
+<script>
+  const input = document.getElementById('amount');
+  const words = document.getElementById('words');
+  const error = document.getElementById('error');
+  const copy = document.getElementById('copy');
+  const copied = document.getElementById('copied');
+
+  function render() {
+    const text = input.value.trim();
+    if (!text) {
+      words.textContent = 'فقط …';
+      error.hidden = true;
+      return;
+    }
+    try {
+      words.textContent = amountToWords(text);
+      error.hidden = true;
+    } catch (e) {
+      words.textContent = 'فقط …';
+      error.textContent = e.message;
+      error.hidden = false;
+    }
+  }
+
+  input.addEventListener('input', render);
+
+  document.querySelectorAll('.chips button').forEach((button) => {
+    button.addEventListener('click', () => {
+      input.value = button.dataset.value;
+      render();
+      input.focus();
+    });
+  });
+
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(words.textContent);
+      copied.hidden = false;
+      setTimeout(() => { copied.hidden = true; }, 1500);
+    } catch (e) {
+      input.select();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
